@@ -1,0 +1,555 @@
+/* =========================
+   Dashboard Main Theme
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+
+body{
+
+    background:linear-gradient(
+        135deg,
+        #F8FAFC,
+        #EEF0F3
+    );
+
+    color:#1F2937;
+
+}
+
+
+/* =========================
+   Dashboard Layout
+========================= */
+
+.dashboard-wrapper{
+
+    min-height:100vh;
+
+    display:flex;
+
+}
+
+
+
+/* =========================
+   Sidebar
+========================= */
+
+.sidebar{
+
+    width:260px;
+
+    min-height:100vh;
+
+    background:#FFFFFF;
+
+    padding:25px 15px;
+
+    border-right:1px solid #D1D5DB;
+
+    box-shadow:
+    5px 0 25px rgba(0,0,0,0.08);
+
+}
+
+
+
+/* Logo */
+
+.logo h3{
+
+    color:#111827;
+
+}
+
+
+
+
+
+/* =========================
+   Menu
+========================= */
+
+.nav-link{
+
+    display:flex;
+
+    align-items:center;
+
+    color:#4B5563 !important;
+
+    padding:13px 15px;
+
+    border-radius:12px;
+
+    text-decoration:none;
+
+    font-weight:500;
+
+    transition:all 0.3s ease;
+
+}
+
+
+
+.nav-link i{
+
+    width:25px;
+
+    font-size:17px;
+
+    color:#8B5CF6;
+
+}
+
+
+
+/* Hover */
+
+.nav-link:hover{
+
+    background:#F3F4F6;
+
+    color:#8B5CF6 !important;
+
+    transform:translateX(5px);
+
+}
+
+
+
+/* Active */
+
+.nav-link.active{
+
+    background:#8B5CF6;
+
+    color:white !important;
+
+    box-shadow:
+
+    0 8px 20px rgba(139,92,246,0.3);
+
+}
+
+
+
+.nav-link.active i{
+
+    color:white;
+
+}
+
+
+
+
+
+/* =========================
+   Main Content
+========================= */
+
+
+.main-wrapper{
+
+    flex:1;
+
+    padding:25px;
+
+}
+
+
+
+
+
+/* =========================
+   Navbar / Cards Base
+========================= */
+
+
+.dashboard-card,
+.dashboard-navbar{
+
+    background:#FFFFFF;
+
+    border:1px solid #E5E7EB;
+
+    border-radius:20px;
+
+    box-shadow:
+
+    0 10px 30px rgba(0,0,0,0.06);
+
+}
+
+
+
+
+
+/* =========================
+   Welcome Section
+========================= */
+
+
+/* =========================
+   Welcome Section
+========================= */
+
+
+.welcome-card{
+
+    background:#FFFFFF;
+
+    border-radius:24px;
+
+    border:1px solid #E5E7EB;
+
+    box-shadow:
+    0 10px 30px rgba(0,0,0,0.06);
+
+}
+
+
+
+.welcome-content h2{
+
+    color:#111827;
+
+}
+
+
+
+.welcome-content p{
+
+    color:#64748B;
+
+    max-width:500px;
+
+}
+
+
+
+
+.welcome-icon{
+
+    width:120px;
+
+    height:120px;
+
+    background:#EDE9FE;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+
+
+.welcome-icon i{
+
+    font-size:55px;
+
+    color:#8B5CF6;
+
+}
+
+
+
+
+
+/* =========================
+   Buttons
+========================= */
+
+
+.btn-primary{
+
+    background:#8B5CF6 !important;
+
+    border:none !important;
+
+}
+
+
+.btn-primary:hover{
+
+    background:#7C3AED !important;
+
+}
+
+
+
+
+
+/* =========================
+   Future Dashboard Cards
+========================= */
+
+
+.dashboard-card{
+
+    padding:20px;
+
+}
+
+
+
+.dashboard-card h3{
+
+    color:#111827;
+
+}
+
+
+
+.dashboard-card p{
+
+    color:#6B7280;
+
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+}
+
+
+.logo h3{
+
+    color:#111827 !important;
+
+    font-size:24px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+}
+
+
+.logo h3 i{
+
+    color:#8B5CF6 !important;
+
+    font-size:28px;
+
+}
+
+
+.logo h3 span{
+
+    color:#111827 !important;
+
+}
+
+/* =========================
+   Dashboard Navbar
+========================= */
+
+
+.dashboard-navbar{
+
+    background:#FFFFFF;
+
+    padding:15px 20px;
+
+    border-radius:20px;
+
+    border:1px solid #E5E7EB;
+
+    box-shadow:
+    0 8px 25px rgba(0,0,0,0.06);
+
+}
+
+
+
+/* Search */
+
+.search-box{
+
+    width:350px;
+
+}
+
+
+.input-group-text{
+
+    background:#F8FAFC;
+
+    border:none;
+
+}
+
+
+
+.form-control{
+
+    background:#F8FAFC;
+
+    border:none;
+
+    box-shadow:none;
+
+}
+
+
+
+.form-control:focus{
+
+    background:#F8FAFC;
+
+    box-shadow:none;
+
+}
+
+
+
+/* Notification */
+
+.dashboard-navbar .btn{
+
+    color:#64748B;
+
+}
+
+
+
+.dashboard-navbar .btn:hover{
+
+    color:#8B5CF6;
+
+}
+
+/* =========================
+   Premium Stats Cards
+========================= */
+
+.dashboard-card{
+
+    background:#FFFFFF;
+
+    padding:25px;
+
+    border-radius:24px;
+
+    border:1px solid #E5E7EB;
+
+    position:relative;
+
+    overflow:hidden;
+
+    transition:0.35s ease;
+
+}
+
+
+.dashboard-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    height:4px;
+
+    background:#8B5CF6;
+
+}
+
+
+
+.dashboard-card:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:
+    0 20px 40px rgba(139,92,246,0.15);
+
+}
+
+
+
+/* Icon */
+
+.card-icon{
+
+    width:58px;
+
+    height:58px;
+
+    border-radius:18px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:25px;
+
+}
+
+
+
+/* Text */
+
+.dashboard-card h6{
+
+    margin-top:20px;
+
+    color:#64748B;
+
+    font-size:14px;
+
+}
+
+
+.dashboard-card h2{
+
+    font-size:32px;
+
+    font-weight:700;
+
+    color:#111827;
+
+}
+
+
+
+/* Growth Badge */
+
+.dashboard-card small{
+
+    display:inline-block;
+
+    padding:5px 12px;
+
+    background:#DCFCE7;
+
+    color:#16A34A;
+
+    border-radius:50px;
+
+    font-size:12px;
+
+    font-weight:600;
+
+}
