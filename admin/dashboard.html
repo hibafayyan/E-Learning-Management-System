@@ -41,17 +41,26 @@
 
     <!-- ================= Sidebar ================= -->
 
-    <aside class="sidebar p-3">
+    <aside class="sidebar p-3 offcanvas-md offcanvas-start" id="mobileSidebar" tabindex="-1">
 
+        <!-- Mobile Screen Header -->
+        <div class="d-flex justify-content-between align-items-center mb-4 d-md-none">
+            <div class="logo mb-0">
+                <h3 class="fw-bold mb-0">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <span>E-Learn</span>
+                </h3>
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#mobileSidebar" aria-label="Close"></button>
+        </div>
 
-      <div class="logo mb-4">
-
-    <h3 class="fw-bold">
-        <i class="fa-solid fa-graduation-cap"></i>
-        <span>E-Learn</span>
-    </h3>
-
-</div>
+        <!-- Desktop Screen Logo -->
+        <div class="logo mb-4 d-none d-md-block">
+            <h3 class="fw-bold">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <span>E-Learn</span>
+            </h3>
+        </div>
 
 
 
@@ -63,7 +72,7 @@
 
             <li class="nav-item">
 
-                <a href="#" class="nav-link active">
+                <a href="#" class="nav-link active" data-target="dashboard-section">
 
                     <i class="fa-solid fa-house me-2"></i>
 
@@ -80,7 +89,7 @@
 
             <li class="nav-item">
 
-                <a href="#" class="nav-link">
+                <a href="#" class="nav-link" data-target="courses-section">
 
                     <i class="fa-solid fa-book-open me-2"></i>
 
@@ -98,7 +107,7 @@
 
             <li class="nav-item">
 
-                <a href="#" class="nav-link">
+                <a href="#" class="nav-link" data-target="students-section">
 
                     <i class="fa-solid fa-user-graduate me-2"></i>
 
@@ -116,7 +125,7 @@
 
             <li class="nav-item">
 
-                <a href="#" class="nav-link">
+                <a href="#" class="nav-link" data-target="teachers-section">
 
                     <i class="fa-solid fa-chalkboard-user me-2"></i>
 
@@ -134,7 +143,7 @@
 
             <li class="nav-item">
 
-                <a href="#" class="nav-link">
+                <a href="#" class="nav-link" data-target="reports-section">
 
                     <i class="fa-solid fa-chart-line me-2"></i>
 
@@ -152,7 +161,7 @@
 
             <li class="nav-item">
 
-                <a href="#" class="nav-link">
+                <a href="#" class="nav-link" data-target="settings-section">
 
                     <i class="fa-solid fa-gear me-2"></i>
 
@@ -178,289 +187,522 @@
 
     <div class="main-wrapper flex-grow-1 p-4">
 
-        <!-- Top Navbar -->
+        <!-- Top Navbar (Fixed on Top) -->
 
-<nav class="dashboard-navbar d-flex justify-content-between align-items-center mb-4">
+        <nav class="dashboard-navbar d-flex justify-content-between align-items-center mb-4">
 
-
-    <!-- Search Bar -->
-
-    <div class="search-box">
-
-        <div class="input-group">
-
-            <span class="input-group-text">
-                <i class="fa-solid fa-magnifying-glass"></i>
-            </span>
-
-            <input 
-                type="text" 
-                class="form-control" 
-                placeholder="Search here..."
-            >
-
-        </div>
-
-    </div>
+            <!-- Mobile Toggle Button -->
+            <button class="btn btn-light d-md-none me-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar">
+                <i class="fa-solid fa-bars fs-4"></i>
+            </button>
 
 
+            <!-- Search Bar -->
 
-    <!-- Right Side -->
+            <div class="search-box">
 
-    <div class="d-flex align-items-center gap-4">
+                <div class="input-group">
 
+                    <span class="input-group-text">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </span>
 
-        <!-- Notification -->
+                    <input 
+                        type="text" 
+                        class="form-control" 
+                        placeholder="Search here..."
+                    >
 
-        <button class="btn position-relative">
-
-            <i class="fa-solid fa-bell fs-5"></i>
-
-            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
-                3
-            </span>
-
-        </button>
-
-
-
-        <!-- Profile -->
-
-        <div class="d-flex align-items-center gap-2">
-
-
-            <img 
-            src="https://i.pravatar.cc/50"
-            class="rounded-circle"
-            width="45"
-            height="45"
-            alt="Admin">
-
-
-            <div>
-
-                <h6 class="mb-0 fw-semibold">
-                    Admin
-                </h6>
-
-                <small class="text-secondary">
-                    Administrator
-                </small>
+                </div>
 
             </div>
 
 
-        </div>
 
+            <!-- Right Side -->
 
-    </div>
+            <div class="d-flex align-items-center gap-4">
 
 
-</nav>
+                <!-- Notification -->
 
-<!-- Welcome Section -->
+                <button class="btn position-relative">
 
-<section class="welcome-card mb-4 p-4 rounded-4 d-flex justify-content-between align-items-center">
+                    <i class="fa-solid fa-bell fs-5"></i>
 
-    <div>
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                        3
+                    </span>
 
-        <h2 class="fw-bold mb-2">
-            Welcome back, Admin 👋
-        </h2>
-
-        <p class="text-secondary mb-4">
-            Manage your courses, students and teachers from one place.
-        </p>
-
-
-        <button class="btn btn-primary rounded-pill px-4">
-            <i class="fa-solid fa-plus me-2"></i>
-            Add New Course
-        </button>
-
-    </div>
-
-
-    <div class="bg-primary-subtle rounded-circle d-flex justify-content-center align-items-center"
-         style="width:120px; height:120px;">
-
-        <i class="fa-solid fa-graduation-cap fs-1 text-primary"></i>
-
-    </div>
-
-
-    
-
-</section>
-
-<!-- Statistics Cards -->
-
-<div class="row g-4 mb-4">
-
-
-    <!-- Courses -->
-
-    <div class="col-md-6 col-xl-3">
-
-        <div class="dashboard-card">
-
-            <div class="card-icon purple">
-                <i class="fa-solid fa-book-open"></i>
-            </div>
-
-            <h6>Total Courses</h6>
-
-            <h2>120</h2>
-
-            <small>
-                +12% this month
-            </small>
-
-        </div>
-
-    </div>
-
-
-
-    <!-- Students -->
-
-    <div class="col-md-6 col-xl-3">
-
-        <div class="dashboard-card">
-
-            <div class="card-icon blue">
-                <i class="fa-solid fa-user-graduate"></i>
-            </div>
-
-            <h6>Total Students</h6>
-
-            <h2>2500</h2>
-
-            <small>
-                +8% this month
-            </small>
-
-        </div>
-
-    </div>
-
-
-
-
-    <!-- Teachers -->
-
-    <div class="col-md-6 col-xl-3">
-
-        <div class="dashboard-card">
-
-            <div class="card-icon green">
-                <i class="fa-solid fa-chalkboard-user"></i>
-            </div>
-
-            <h6>Total Teachers</h6>
-
-            <h2>85</h2>
-
-            <small>
-                +5% this month
-            </small>
-
-        </div>
-
-    </div>
-
-
-
-
-    <!-- Enrollment -->
-
-    <div class="col-md-6 col-xl-3">
-
-        <div class="dashboard-card">
-
-            <div class="card-icon orange">
-                <i class="fa-solid fa-chart-line"></i>
-            </div>
-
-            <h6>Enrollments</h6>
-
-            <h2>5320</h2>
-
-            <small>
-                +15% this month
-            </small>
-
-        </div>
-
-    </div>
-
-
-</div>
-
-
-<!-- Analytics Section -->
-
-<div class="row g-4 mb-4">
-
-
-    <!-- Enrollment Chart -->
-
-    <div class="col-lg-8">
-
-        <div class="dashboard-card chart-card">
-
-
-            <div class="d-flex justify-content-between align-items-center mb-3">
-
-                <h5 class="fw-bold mb-0">
-                    Student Enrollment Overview
-                </h5>
-
-
-                <button class="btn btn-sm btn-light">
-                    This Year
                 </button>
 
+
+
+                <!-- Profile -->
+
+                <div class="d-flex align-items-center gap-2">
+
+
+                    <img 
+                    src="https://i.pravatar.cc/50"
+                    class="rounded-circle"
+                    width="45"
+                    height="45"
+                    alt="Admin">
+
+
+                    <div>
+
+                        <h6 class="mb-0 fw-semibold">
+                            Admin
+                        </h6>
+
+                        <small class="text-secondary">
+                            Administrator
+                        </small>
+
+                    </div>
+
+
+                </div>
+
+
             </div>
 
 
-            <canvas id="enrollmentChart"></canvas>
+        </nav>
 
+
+        <!-- ================= 1. DASHBOARD SECTION (Active Default) ================= -->
+        <div id="dashboard-section" class="page-section">
+
+            <!-- Welcome Section -->
+
+            <section class="welcome-card mb-4 p-4 rounded-4 d-flex justify-content-between align-items-center">
+
+                <div>
+
+                    <h2 class="fw-bold mb-2">
+                        Welcome back, Admin
+                    </h2>
+
+                    <p class="text-secondary mb-4">
+                        Manage your courses, students and teachers from one place.
+                    </p>
+
+
+                    <button class="btn btn-primary rounded-pill px-4">
+                        <i class="fa-solid fa-plus me-2"></i>
+                        Add New Course
+                    </button>
+
+                </div>
+
+
+                <div class="bg-primary-subtle rounded-circle d-flex justify-content-center align-items-center"
+                     style="width:120px; height:120px;">
+
+                    <i class="fa-solid fa-graduation-cap fs-1 text-primary"></i>
+
+                </div>
+
+            </section>
+
+            <!-- Statistics Cards -->
+
+            <div class="row g-4 mb-4">
+
+
+                <!-- Courses -->
+
+                <div class="col-md-6 col-xl-3">
+
+                    <div class="dashboard-card">
+
+                        <div class="card-icon purple">
+                            <i class="fa-solid fa-book-open"></i>
+                        </div>
+
+                        <h6>Total Courses</h6>
+
+                        <h2>120</h2>
+
+                        <small>
+                            +12% this month
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Students -->
+
+                <div class="col-md-6 col-xl-3">
+
+                    <div class="dashboard-card">
+
+                        <div class="card-icon blue">
+                            <i class="fa-solid fa-user-graduate"></i>
+                        </div>
+
+                        <h6>Total Students</h6>
+
+                        <h2>2500</h2>
+
+                        <small>
+                            +8% this month
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+
+
+                <!-- Teachers -->
+
+                <div class="col-md-6 col-xl-3">
+
+                    <div class="dashboard-card">
+
+                        <div class="card-icon green">
+                            <i class="fa-solid fa-chalkboard-user"></i>
+                        </div>
+
+                        <h6>Total Teachers</h6>
+
+                        <h2>85</h2>
+
+                        <small>
+                            +5% this month
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+
+
+                <!-- Enrollment -->
+
+                <div class="col-md-6 col-xl-3">
+
+                    <div class="dashboard-card">
+
+                        <div class="card-icon orange">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+
+                        <h6>Enrollments</h6>
+
+                        <h2>5320</h2>
+
+                        <small>
+                            +15% this month
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- Analytics Section -->
+
+            <div class="row g-4 mb-4">
+
+
+                <!-- Enrollment Chart -->
+
+                <div class="col-lg-8">
+
+                    <div class="dashboard-card chart-card">
+
+
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+
+                            <h5 class="fw-bold mb-0">
+                                Student Enrollment Overview
+                            </h5>
+
+
+                            <button class="btn btn-sm btn-light">
+                                This Year
+                            </button>
+
+                        </div>
+
+
+                        <canvas id="enrollmentChart"></canvas>
+
+
+                    </div>
+
+                </div>
+
+
+
+
+                <!-- Course Category Chart -->
+
+                <div class="col-lg-4">
+
+
+                    <div class="dashboard-card chart-card">
+
+
+                        <h5 class="fw-bold mb-3">
+                            Course Categories
+                        </h5>
+
+
+                        <canvas id="categoryChart"></canvas>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
 
         </div>
 
-    </div>
 
+      <!-- ================= 2. COURSES SECTION ================= -->
+<div id="courses-section" class="page-section d-none">
 
-
-
-    <!-- Course Category Chart -->
-
-    <div class="col-lg-4">
-
-
-        <div class="dashboard-card chart-card">
-
-
-            <h5 class="fw-bold mb-3">
-                Course Categories
-            </h5>
-
-
-            <canvas id="categoryChart"></canvas>
-
-
+    <!-- Top Action & Filter Bar -->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+        <div>
+            <h3 class="fw-bold mb-1">Course Management</h3>
+            <p class="text-secondary mb-0">View, edit, filter, or create new learning courses.</p>
         </div>
 
+        <div class="d-flex align-items-center gap-2">
+            <!-- Search Input -->
+            <div class="input-group">
+                <span class="input-group-text bg-white border-end-0">
+                    <i class="fa-solid fa-magnifying-glass text-secondary"></i>
+                </span>
+                <input type="text" class="form-control border-start-0 ps-0" id="searchCourseInput" placeholder="Search courses...">
+            </div>
 
+            <!-- Add Course Button -->
+            <button class="btn btn-primary rounded-pill px-4 text-nowrap" data-bs-toggle="modal" data-bs-target="#addCourseModal">
+                <i class="fa-solid fa-plus me-2"></i> Add Course
+            </button>
+        </div>
     </div>
 
+    <!-- Category Filters -->
+    <div class="d-flex align-items-center gap-2 mb-4 overflow-auto pb-2">
+        <button class="btn btn-sm btn-primary rounded-pill px-3">All Courses</button>
+        <button class="btn btn-sm btn-light rounded-pill px-3">Web Development</button>
+        <button class="btn btn-sm btn-light rounded-pill px-3">Artificial Intelligence</button>
+        <button class="btn btn-sm btn-light rounded-pill px-3">Graphic Design</button>
+        <button class="btn btn-sm btn-light rounded-pill px-3">Marketing</button>
+    </div>
+
+    <!-- Course Cards Grid -->
+    <div class="row g-4" id="coursesGridContainer">
+
+        <!-- Course Card 1 -->
+        <div class="col-md-6 col-lg-4">
+            <div class="course-card bg-white rounded-4 p-3 border shadow-sm position-relative">
+                <div class="course-thumb position-relative overflow-hidden rounded-3 mb-3">
+                    <img src="https://picsum.photos/400/220?random=1" class="img-fluid w-100" alt="Course Thumbnail">
+                    <span class="badge bg-success position-absolute top-0 start-0 m-3 rounded-pill px-3 py-2">Published</span>
+                </div>
+                <div class="course-content">
+                    <small class="text-purple fw-semibold">Web Development</small>
+                    <h5 class="fw-bold mt-1 mb-2">Full Stack Web Development (HTML to JS)</h5>
+                    <p class="text-secondary small mb-3">Learn front-end technologies from scratch with dynamic DOM projects.</p>
+
+                    <div class="d-flex align-items-center justify-content-between border-top pt-3">
+                        <div class="d-flex align-items-center gap-2">
+                            <img src="https://i.pravatar.cc/40?img=12" class="rounded-circle" width="32" height="32" alt="Instructor">
+                            <span class="small fw-medium">Sarah Khan</span>
+                        </div>
+                        <span class="fw-bold text-dark fs-5">$49.99</span>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="d-flex gap-2 mt-3">
+                        <button class="btn btn-sm btn-light w-100 rounded-3"><i class="fa-solid fa-pen-to-square me-1"></i> Edit</button>
+                        <button class="btn btn-sm btn-outline-danger rounded-3"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Course Card 2 -->
+        <div class="col-md-6 col-lg-4">
+            <div class="course-card bg-white rounded-4 p-3 border shadow-sm position-relative">
+                <div class="course-thumb position-relative overflow-hidden rounded-3 mb-3">
+                    <img src="https://picsum.photos/400/220?random=2" class="img-fluid w-100" alt="Course Thumbnail">
+                    <span class="badge bg-success position-absolute top-0 start-0 m-3 rounded-pill px-3 py-2">Published</span>
+                </div>
+                <div class="course-content">
+                    <small class="text-purple fw-semibold">Artificial Intelligence</small>
+                    <h5 class="fw-bold mt-1 mb-2">Generative AI & Prompt Engineering</h5>
+                    <p class="text-secondary small mb-3">Master modern AI tools, agentic workflows, and real-world implementations.</p>
+
+                    <div class="d-flex align-items-center justify-content-between border-top pt-3">
+                        <div class="d-flex align-items-center gap-2">
+                            <img src="https://i.pravatar.cc/40?img=33" class="rounded-circle" width="32" height="32" alt="Instructor">
+                            <span class="small fw-medium">Ali Raza</span>
+                        </div>
+                        <span class="fw-bold text-dark fs-5">$79.99</span>
+                    </div>
+
+                    <div class="d-flex gap-2 mt-3">
+                        <button class="btn btn-sm btn-light w-100 rounded-3"><i class="fa-solid fa-pen-to-square me-1"></i> Edit</button>
+                        <button class="btn btn-sm btn-outline-danger rounded-3"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Course Card 3 -->
+        <div class="col-md-6 col-lg-4">
+            <div class="course-card bg-white rounded-4 p-3 border shadow-sm position-relative">
+                <div class="course-thumb position-relative overflow-hidden rounded-3 mb-3">
+                    <img src="https://picsum.photos/400/220?random=3" class="img-fluid w-100" alt="Course Thumbnail">
+                    <span class="badge bg-warning text-dark position-absolute top-0 start-0 m-3 rounded-pill px-3 py-2">Draft</span>
+                </div>
+                <div class="course-content">
+                    <small class="text-purple fw-semibold">Graphic Design</small>
+                    <h5 class="fw-bold mt-1 mb-2">Canva & UI Poster Designing</h5>
+                    <p class="text-secondary small mb-3">Create high-converting social media posts and digital layouts.</p>
+
+                    <div class="d-flex align-items-center justify-content-between border-top pt-3">
+                        <div class="d-flex align-items-center gap-2">
+                            <img src="https://i.pravatar.cc/40?img=47" class="rounded-circle" width="32" height="32" alt="Instructor">
+                            <span class="small fw-medium">Fatima Ahmed</span>
+                        </div>
+                        <span class="fw-bold text-dark fs-5">$29.99</span>
+                    </div>
+
+                    <div class="d-flex gap-2 mt-3">
+                        <button class="btn btn-sm btn-light w-100 rounded-3"><i class="fa-solid fa-pen-to-square me-1"></i> Edit</button>
+                        <button class="btn btn-sm btn-outline-danger rounded-3"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
 
 </div>
 
+<!-- ================= ADD COURSE MODAL ================= -->
+<div class="modal fade" id="addCourseModal" tabindex="-1" aria-labelledby="addCourseModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content rounded-4 border-0 p-3">
+            <div class="modal-header border-0">
+                <h5 class="modal-title fw-bold" id="addCourseModalLabel">Add New Course</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="addCourseForm">
+                    <div class="row g-3">
+                        <div class="col-md-12">
+                            <label class="form-label fw-medium">Course Title</label>
+                            <input type="text" class="form-control" placeholder="e.g. Master JavaScript ES6" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-medium">Category</label>
+                            <select class="form-select">
+                                <option selected>Select Category</option>
+                                <option value="web">Web Development</option>
+                                <option value="ai">Artificial Intelligence</option>
+                                <option value="design">Graphic Design</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-medium">Instructor Name</label>
+                            <input type="text" class="form-control" placeholder="e.g. Sarah Khan">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-medium">Price ($)</label>
+                            <input type="number" class="form-control" placeholder="49.99">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-medium">Status</label>
+                            <select class="form-select">
+                                <option value="published">Published</option>
+                                <option value="draft">Draft</option>
+                            </select>
+                        </div>
+                        <div class="col-md-12">
+                            <label class="form-label fw-medium">Thumbnail Image URL</label>
+                            <input type="url" class="form-control" placeholder="https://image-url.com/photo.jpg">
+                        </div>
+                        <div class="col-md-12">
+                            <label class="form-label fw-medium">Description</label>
+                            <textarea class="form-control" rows="3" placeholder="Brief details about course content..."></textarea>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer border-0">
+                <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary rounded-pill px-4">Save Course</button>
+            </div>
+        </div>
     </div>
+</div>
 
 
+        <!-- ================= 3. STUDENTS SECTION ================= -->
+        <div id="students-section" class="page-section d-none">
+            <h3 class="fw-bold mb-4">Students Directory</h3>
+
+            <div class="dashboard-card p-4">
+                <p class="text-secondary mb-0">Students directory & enrollment data yahan aayega...</p>
+            </div>
+        </div>
+
+
+        <!-- ================= 4. TEACHERS SECTION ================= -->
+        <div id="teachers-section" class="page-section d-none">
+            <h3 class="fw-bold mb-4">Teachers List</h3>
+
+            <div class="dashboard-card p-4">
+                <p class="text-secondary mb-0">Teachers list & profiles yahan show hongi...</p>
+            </div>
+        </div>
+
+
+        <!-- ================= 5. REPORTS SECTION ================= -->
+        <div id="reports-section" class="page-section d-none">
+            <h3 class="fw-bold mb-4">Analytics & Reports</h3>
+
+            <div class="dashboard-card p-4">
+                <p class="text-secondary mb-0">Reports aur charts yahan show honge...</p>
+            </div>
+        </div>
+
+
+        <!-- ================= 6. SETTINGS SECTION ================= -->
+        <div id="settings-section" class="page-section d-none">
+            <h3 class="fw-bold mb-4">Admin Settings</h3>
+
+            <div class="dashboard-card p-4">
+                <p class="text-secondary mb-0">Admin profile aur site settings yahan aayengi...</p>
+            </div>
+        </div>
+
+
+    </div>
 
 </div>
 
@@ -468,12 +710,9 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 <!-- Bootstrap JS -->
-
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
 
-
 <!-- Dashboard JS -->
-
 <script src="../assets/js/dashboard.js"></script>
 
 
